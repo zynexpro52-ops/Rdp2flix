@@ -2,15 +2,15 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FLIX Cloud PC",
-  description: "Secure, temporary Windows development environments in your cloud.",
-  applicationName: "FLIX Cloud PC"
+  title: "FLIX RDP",
+  description: "Secure, temporary Windows development environments.",
+  applicationName: "FLIX RDP"
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f4f6fb"
+  themeColor: "#070b14"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

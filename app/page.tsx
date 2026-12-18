@@ -49,28 +49,28 @@ export default function HomePage() {
   return (
     <main className="auth-page">
       <div className="auth-topbar">
-        <Link className="brand" href="/" aria-label="FLIX Cloud PC home">
+        <Link className="brand" href="/" aria-label="FLIX RDP home">
           <span className="brand-mark"><Cloud size={21} strokeWidth={2.5} /></span>
-          <span>FLIX<span className="brand-light"> Cloud PC</span></span>
+          <span>FLIX<span className="brand-light"> RDP</span></span>
         </Link>
         <span className="topbar-note"><ShieldCheck size={15} /> Private by design</span>
       </div>
       <div className="auth-layout">
         <section className="auth-story">
-          <div className="eyebrow"><span className="eyebrow-dot" /> YOUR CLOUD WORKSPACE</div>
+          <div className="eyebrow"><span className="eyebrow-dot" /> YOUR WORKSPACE</div>
           <h1>Your Windows<br /><span>workstation,</span><br />ready when you are.</h1>
-          <p>Spin up a secure development PC in your cloud. Work from anywhere, then let it expire when you’re done.</p>
+          <p>Manage a secure temporary Windows workstation from anywhere, with your account and workspace in one place.</p>
           <div className="story-points">
-            <div><span className="story-icon"><Monitor size={18} /></span><span><b>Built for developers</b><small>Windows environments, configured for your workflow.</small></span></div>
-            <div><span className="story-icon"><Fingerprint size={18} /></span><span><b>Your cloud. Your control.</b><small>Private networking. No shared or exposed credentials.</small></span></div>
+            <div><span className="story-icon"><Monitor size={18} /></span><span><b>Built for developers</b><small>Temporary Windows environments for focused work.</small></span></div>
+            <div><span className="story-icon"><Fingerprint size={18} /></span><span><b>Your account, protected</b><small>Private sign-in and secure workspace access.</small></span></div>
           </div>
           <div className="auth-decoration"><div className="decoration-window"><div className="window-top"><i /><i /><i /><span>FLIX Workstation</span></div><div className="window-body"><div className="window-orb"><Cloud size={31} /></div><div className="window-lines"><i /><i /><i /></div><div className="window-status"><span /> Your workspace, on demand</div></div></div><span className="decoration-spark"><Sparkles size={18} /></span></div>
-          <div className="auth-footnote">Temporary by default <span>·</span> Connected to your cloud provider</div>
+          <div className="auth-footnote">Temporary by design <span>·</span> Your workspace, securely managed</div>
         </section>
         <section className="auth-card">
           <div className="card-kicker">{mode === "signin" ? "WELCOME BACK" : "GET STARTED"}</div>
           <h2>{mode === "signin" ? "Sign in to FLIX" : "Create your account"}</h2>
-          <p className="auth-subtitle">{mode === "signin" ? "Pick up right where you left off." : "Your cloud workspace is a few steps away."}</p>
+          <p className="auth-subtitle">{mode === "signin" ? "Pick up right where you left off." : "Your FLIX workspace is a few steps away."}</p>
           <div className="auth-tabs" role="tablist">
             <button type="button" className={mode === "signin" ? "active" : ""} onClick={() => { setMode("signin"); setError(""); setMessage(""); }}>Sign in</button>
             <button type="button" className={mode === "signup" ? "active" : ""} onClick={() => { setMode("signup"); setError(""); setMessage(""); }}>Create account</button>
@@ -85,10 +85,10 @@ export default function HomePage() {
           </form>
           {!supabase && <div role="alert" className="form-message error">This deployment needs Supabase settings before sign-in is available.</div>}
           <div className="secure-note"><LockKeyhole size={14} /> Your account is protected by Supabase Auth.</div>
-          <div className="auth-legal">By continuing, you agree to use FLIX Cloud PC responsibly and only within your provider’s terms.</div>
+          <div className="auth-legal">By continuing, you agree to use FLIX responsibly and follow applicable service terms.</div>
         </section>
       </div>
-      <footer className="auth-footer"><span>© 2026 FLIX Cloud PC</span><span>Secure cloud workspaces, made simple.</span></footer>
+      <footer className="auth-footer"><span>© 2026 FLIX RDP</span><span>Secure workspaces, made simple.</span></footer>
     </main>
   );
 }

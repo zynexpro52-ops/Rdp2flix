@@ -1,13 +1,13 @@
-# FLIX Cloud PC
+# FLIX RDP
 
-FLIX Cloud PC is a Next.js dashboard for temporary Windows development environments. It uses Supabase Auth and Postgres for account and session metadata, and calls cloud-provider APIs only from authenticated server routes. Azure is optional: the website starts without Azure credentials. A provider registry keeps provider-specific operations separate from the dashboard.
+FLIX RDP is a Next.js dashboard for temporary Windows development environments. It uses Supabase Auth and Postgres for account and session metadata, and calls provisioning APIs only from authenticated server routes. The current server integration remains Azure-backed while the dashboard no longer exposes provider selection. GitHub Actions provisioning is not implemented in this phase.
 
 ## What it does
 
 - Email/password registration and login with Supabase Auth.
 - A responsive workspace with environment status, provider-reported CPU/RAM/storage allocation, and expiration timers.
 - Azure VM create, start, stop, and delete actions. Azure is provisioned only when its server-side credentials and network access have been verified.
-- A provider selection page with live connection status and provider-specific setup information.
+- Workspace readiness and Supabase deployment diagnostics.
 - A read-only demo mode, clearly marked as sample content and unable to create or manage cloud resources.
 - One active environment per user to limit accidental cloud spend.
 - Private-IP RDP guidance for Azure Bastion or an existing private network. No public IP or public RDP firewall rule is created.
@@ -63,7 +63,7 @@ Use an Azure policy/role scope limited to the FLIX resource group and a dedicate
 
 ### OCI status
 
-The provider interface is designed to accommodate another adapter without dashboard rewrites. OCI is shown as unavailable, and FLIX does not accept OCI credentials or claim OCI connectivity yet. Current OCI Free Tier signup/payment requirements could not be verified from this environment because Oracle's official documentation was unreachable; OCI provisioning is intentionally not implemented until those requirements can be confirmed. Do not rely on OCI for card-free signup or free RDP hosting.
+OCI provisioning is not implemented. Existing database migrations retain their historical provider values to avoid changing deployed schema or session data. The dashboard does not expose OCI selection or request OCI credentials.
 
 ## Deployment to Render
 
